@@ -1,10 +1,10 @@
-# 🏋️ Fitness Studio Booking API
+# Fitness Studio Booking API
 
 A modern, production-ready REST API for managing fitness class bookings, built with **FastAPI**, **SQLAlchemy**, and **JWT authentication**. This backend powers sign-up, class creation, booking, and user-specific queries for a fictional fitness studio.
 
 ***
 
-## 📖 Project Overview
+## Project Overview
 
 The Fitness Studio Booking API enables users to:
 - **Sign up and log in** with secure authentication
@@ -16,16 +16,16 @@ All times are stored in **IST**, with robust validation, proper error handling, 
 
 ***
 
-## 🛠️ Setup Instructions
+## Setup Instructions
 
-### 1️⃣ **Clone the Repository**
+### **Clone the Repository**
 
 ```bash
 git clone https://github.com/sumanth-github/fitness-api.git
 cd fitness-api
 ```
 
-### 2️⃣ **Environment Setup**
+### **Environment Setup**
 
 #### Using Python Virtual Environment
 
@@ -41,7 +41,7 @@ pip install -r requirements.txt
 docker-compose up --build
 ```
 
-### 3️⃣ **Seed the Database**
+### **Seed the Database**
 
 Runs once to create sample users & classes:
 
@@ -51,7 +51,7 @@ python seed_data.py
 
 ***
 
-## ▶️ How to Run Locally
+## How to Run Locally
 
 #### With Python/Uvicorn
 
@@ -71,7 +71,7 @@ The API is served at [http://localhost:8000](http://localhost:8000)
 
 ## 🔗 API Usage (cURL & Postman Samples)
 
-### 🔐 **Sign Up**
+### **Sign Up**
 
 ```bash
 curl -X POST "http://localhost:8000/api/v1/signup" \
@@ -79,7 +79,7 @@ curl -X POST "http://localhost:8000/api/v1/signup" \
   -d '{"name": "Alice", "email": "alice@example.com", "password": "mypassword"}'
 ```
 
-### 🔑 **Login**
+### **Login**
 
 ```bash
 curl -X POST "http://localhost:8000/api/v1/login" \
@@ -88,13 +88,13 @@ curl -X POST "http://localhost:8000/api/v1/login" \
 ```
 > **Response:** includes `"access_token"` for authenticated requests.
 
-### 🧘 **List Upcoming Classes**
+### **List Upcoming Classes**
 
 ```bash
 curl -X GET "http://localhost:8000/api/v1/classes"
 ```
 
-### ➕ **Create a Class** (Authenticated)
+### **Create a Class** (Authenticated)
 
 ```bash
 curl -X POST "http://localhost:8000/api/v1/classes" \
@@ -108,7 +108,7 @@ curl -X POST "http://localhost:8000/api/v1/classes" \
   }'
 ```
 
-### 📅 **Book a Class** (Authenticated)
+### **Book a Class** (Authenticated)
 
 ```bash
 curl -X POST "http://localhost:8000/api/v1/book" \
@@ -121,7 +121,7 @@ curl -X POST "http://localhost:8000/api/v1/book" \
   }'
 ```
 
-### 📄 **View Own Bookings** (Authenticated)
+### **View Own Bookings** (Authenticated)
 
 ```bash
 curl -X GET "http://localhost:8000/api/v1/bookings" \
@@ -130,21 +130,21 @@ curl -X GET "http://localhost:8000/api/v1/bookings" \
 
 ***
 
-## 🧪 **Testing via Postman**
+### **Testing via Postman**
 
 1. Import [http://localhost:8000/openapi.json](http://localhost:8000/openapi.json) to your Postman collection.
 2. Use the **"Authorization"** header with value: `Bearer <ACCESS_TOKEN>` for protected endpoints.
 
 ***
 
-## 📚 Documentation
+## Documentation
 
 - Automatic Swagger UI: [http://localhost:8000/docs](http://localhost:8000/docs)
 - ReDoc alternative: [http://localhost:8000/redoc](http://localhost:8000/redoc)
 
 ***
 
-## 📦 Tech Stack
+## Tech Stack
 
 - **Backend Framework:** FastAPI
 - **Database:** SQLite (dev) / PostgreSQL (prod-ready)
