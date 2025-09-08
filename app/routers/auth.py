@@ -13,7 +13,7 @@ router = APIRouter(prefix="/api/v1", tags=["Authentication"])
 def signup(user: UserCreate, db: Session = Depends(get_db)):
     """Register a new user"""
     db_user = create_user(db, user)
-    return UserResponse(id=db_user.id, name=db_user.name, email=db_user.email)
+    return UserResponse(id=db_user.id, name=db_user.name, email=db_user.email, role=db_user.role)
 
 @router.post("/login", response_model=Token)
 def login(user_credentials: UserLogin, db: Session = Depends(get_db)):
