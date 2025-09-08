@@ -1,4 +1,4 @@
-# 🏋️ Fitness Studio Booking API
+# fitness-api# 🏋️ Fitness Studio Booking API
 
 A comprehensive RESTful API for managing fitness class bookings, built with FastAPI and SQLAlchemy.
 
