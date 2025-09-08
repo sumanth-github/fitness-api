@@ -7,7 +7,7 @@ from ..models.booking import Booking
 from ..models.class_model import FitnessClass
 from ..models.user import User
 from ..schemas.booking import BookingCreate, BookingResponse
-from ..services.auth_service import get_current_user, require_member_or_above
+from ..services.auth_service import get_current_user, require_member_or_above, require_admin
 
 router = APIRouter(prefix="/api/v1", tags=["Bookings"])
 

@@ -1,9 +1,9 @@
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
 from ..database import Base
-from enum import Enum as PyEnum
+from enum import Enum 
 
-class UserRole(PyEnum):
+class UserRole(Enum):
     ADMIN = "admin"
     INSTRUCTOR = "instructor"
     MEMBER = "member"

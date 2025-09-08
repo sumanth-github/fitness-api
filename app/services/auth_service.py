@@ -5,7 +5,7 @@ from ..models.user import User, UserRole
 from ..schemas.user import UserCreate
 from ..utils.security import get_password_hash, verify_password, verify_token
 from ..database import get_db
-
+from ..services.auth_service import get_current_user
 security = HTTPBearer()
 
 def create_user(db: Session, user: UserCreate):
