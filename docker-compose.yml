@@ -6,8 +6,9 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=sqlite:///./fitness_booking.db
-      - SECRET_KEY=your-super-secret-jwt-key-change-this
+      - DATABASE_URL=${DATABASE_URL}
+      - SECRET_KEY=${SECRET_KEY}
+      - ALGORITHM=${ALGORITHM}
       - FORWARDED_ALLOW_IPS=*
     volumes:
       - .:/app
