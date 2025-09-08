@@ -7,7 +7,7 @@ from ..models.booking import Booking
 from ..models.class_model import FitnessClass
 from ..models.user import User
 from ..schemas.booking import BookingCreate, BookingResponse
-from ..services.auth_service import get_current_user
+from ..services.auth_service import get_current_user, require_member_or_above
 
 router = APIRouter(prefix="/api/v1", tags=["Bookings"])
 
@@ -15,7 +15,7 @@ router = APIRouter(prefix="/api/v1", tags=["Bookings"])
 def book_class(
     booking_data: BookingCreate,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_member_or_above)
 ):
     """Book a slot in a fitness class (requires authentication)"""
     
@@ -76,7 +76,7 @@ def book_class(
 @router.get("/bookings", response_model=List[BookingResponse])
 def get_user_bookings(
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_member_or_above)
 ):
     """Get all bookings for the authenticated user"""
     bookings = db.query(Booking).filter(
@@ -103,3 +103,12 @@ def get_user_bookings(
         ))
     
     return result
+
+@router.get("/bookings/all", response_model=List[BookingResponse])
+def get_all_bookings(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_admin)  # Only admins can see all bookings
+):
+    """Get all bookings (admin only)"""
+    bookings = db.query(Booking).all()
+    return bookings

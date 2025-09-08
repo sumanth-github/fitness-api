@@ -6,7 +6,7 @@ from ..database import get_db
 from ..models.class_model import FitnessClass
 from ..models.user import User
 from ..schemas.class_schema import FitnessClassCreate, FitnessClassResponse
-from ..services.auth_service import get_current_user
+from ..services.auth_service import get_current_user, require_admin_or_instructor
 from ..utils.timezone import convert_to_ist, get_ist_now
 
 router = APIRouter(prefix="/api/v1", tags=["Classes"])
@@ -15,10 +15,9 @@ router = APIRouter(prefix="/api/v1", tags=["Classes"])
 def create_class(
     class_data: FitnessClassCreate,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_admin_or_instructor)  
 ):
-    """Create a new fitness class (requires authentication)"""
-    # Convert datetime to IST
+    """Create a new fitness class (requires admin or instructor role)"""
     ist_datetime = convert_to_ist(class_data.dateTime)
     
     db_class = FitnessClass(

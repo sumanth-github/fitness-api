@@ -1,6 +1,12 @@
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
 from ..database import Base
+from enum import Enum as PyEnum
+
+class UserRole(PyEnum):
+    ADMIN = "admin"
+    INSTRUCTOR = "instructor"
+    MEMBER = "member"
 
 class User(Base):
     __tablename__ = "users"
@@ -9,5 +15,5 @@ class User(Base):
     name = Column(String, nullable=False)
     email = Column(String, unique=True, index=True, nullable=False)
     hashed_password = Column(String, nullable=False)
-    
+    role = Column(Enum(UserRole), default=UserRole.MEMBER)
     bookings = relationship("Booking", back_populates="user")
