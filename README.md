@@ -152,4 +152,3 @@ curl -X GET "http://localhost:8000/api/v1/bookings" \
 - **Authentication:** JWT token-based
 - **Containerization:** Docker, docker-compose
 
-***
